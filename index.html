@@ -22,9 +22,25 @@ input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-rad
 .opt:hover:not(:disabled){border-color:var(--accent)}
 .opt.right{border-color:var(--ok);background:var(--okbg)}.opt.wrong{border-color:var(--bad);background:var(--badbg)}
 .fb{margin-top:14px;padding:12px 14px;border-radius:10px}.fb.good{background:var(--okbg)}.fb.no{background:var(--badbg)}
-.mail{position:relative;border:1px solid var(--line);border-radius:10px;padding:14px 14px 40px;margin:0 0 14px;background:var(--bg);font-size:.95rem}
-.mail .hd{color:var(--muted);font-size:.85rem;margin-bottom:8px;border-bottom:1px solid var(--line);padding-bottom:6px}
-.mail a{color:var(--accent);text-decoration:underline;cursor:pointer}
+.mail{position:relative;background:#fff;color:#202124;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:0 0 14px;font-size:.95rem;padding-bottom:30px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.mtop{background:#f1f3f4;border-bottom:1px solid #dadce0;padding:8px 12px;font-size:.8rem;color:#5f6368;display:flex;align-items:center;gap:10px}
+.mtop i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#c4c7c5;margin-right:4px}
+.msub{font-size:1.2rem;font-weight:500;padding:14px 16px 6px}
+.mfrom{display:flex;gap:10px;align-items:center;padding:6px 16px 10px}
+.av{flex:none;width:38px;height:38px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600}
+.who{flex:1;min-width:0;line-height:1.3;font-size:.9rem;word-break:break-word}
+.ad,.to,.dt{color:#5f6368;font-size:.8rem}.dt{flex:none}
+.mbody{padding:4px 16px 14px;line-height:1.55}.mbody p{margin:0 0 10px}
+.mail.smsw{background:#f2f2f7}.sbub{background:#e5e5ea;border-radius:18px;padding:10px 14px;margin:14px 16px;max-width:88%;display:inline-block;line-height:1.45}
+.mail a{color:#1a0dab;text-decoration:underline;cursor:pointer}
+.addr{display:flex;align-items:center;gap:8px;background:#f1f3f4;border-bottom:1px solid #dadce0;padding:6px 10px}
+.addr .url{flex:1;min-width:0;background:#fff;border:1px solid #dadce0;border-radius:99px;padding:5px 12px;font-size:.85rem;word-break:break-all;color:#202124}
+.nl{font-size:.78rem;color:#b3261e;white-space:nowrap;font-weight:600}.lk{font-size:.85rem}
+.pg{padding:18px 16px;max-width:420px;margin:0 auto}.pg h3{margin:6px 0 8px}
+.lg{font-size:1.5rem;font-weight:800;margin-bottom:6px}
+.fi{border:1px solid #bbb;border-radius:6px;padding:10px;color:#777;margin:8px 0;background:#fff}
+.fb2{background:#0070ba;color:#fff;text-align:center;padding:10px;border-radius:20px;font-weight:600;margin-top:10px}
+.sm{font-size:.82rem;color:#5f6368}
 .status{position:absolute;left:0;bottom:0;max-width:100%;background:#e9ecf3;color:#222;font:12px/1.4 monospace;padding:4px 8px;border-top-right-radius:8px;border-top:1px solid #bbb;border-right:1px solid #bbb;word-break:break-all;visibility:hidden}
 .cert{text-align:center;border:3px double var(--accent)}
 .big{font-size:2.4rem;font-weight:800;color:var(--accent);margin:6px 0}
@@ -35,34 +51,62 @@ input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-rad
 <main><div id="app" class="card"></div></main>
 <script>
 var Q=[
-{mail:{from:"Netflix Support <billing@netflix-help.co>",body:"Your payment failed. <a data-url='http://netflix-billing.account-verify.co/login'>www.netflix.com/update-payment</a> to keep your account."},
+{mail:{subj:"Action required: your payment failed",from:"Netflix Support <billing@netflix-help.co>",body:"Your payment failed. <a data-url='http://netflix-billing.account-verify.co/login'>www.netflix.com/update-payment</a> to keep your account."},
  q:"Hover over (or tap) the link. Is it safe to click?",o:["Yes, the link text says netflix.com","No, the real address goes somewhere else"],a:1,
  e:"The text of a link can say anything. The real destination shows when you hover (or press and hold on a phone). This one goes to account-verify.co, not Netflix."},
-{mail:{from:"IT Help Desk <helpdesk@school-support-team.net>",body:"We’re upgrading our system. Reply to this email with your username and password so we can keep your account active."},
+{mail:{subj:"Important: account system upgrade",from:"IT Help Desk <helpdesk@school-support-team.net>",body:"We’re upgrading our system. Reply to this email with your username and password so we can keep your account active."},
  q:"What should you do?",o:["Reply with your login so you don’t lose access","Never send a password by email. Delete it and report it to your teacher or IT"],a:1,
  e:"Real IT staff will never ask for your password, and email isn’t private. Anything you send could be read by the wrong person."},
 {q:"Which of these is the biggest red flag in a message?",o:["It greets you by name","It says “Act NOW or your account will be deleted in 24 hours!”","It was sent during the day"],a:1,
  e:"Scammers create urgency and fear so you act before you think. Slow down whenever a message pressures you."},
-{mail:{from:"Amazon Security <alert@arnazon-security.com>",body:"Unusual sign-in detected. Please confirm your identity."},
+{mail:{subj:"Unusual sign-in detected on your account",from:"Amazon Security <alert@arnazon-security.com>",body:"Unusual sign-in detected. Please confirm your identity."},
  q:"Look closely at the sender address. What’s wrong?",o:["Nothing, it looks official","The domain is “arnazon”, with an r and n instead of an m","Emails from companies are never real"],a:1,
  e:"Look-alike domains swap or add letters. Always read the part after the @ carefully."},
-{mail:{from:"Google Drive <drive-shares-noreply@google.com>",body:"Ms. Lopez shared a file with you. <a data-url='https://docs.google.com/document/d/1AbC/edit'>Open in Docs</a>"},
+{mail:{subj:"Ms. Lopez shared “Unit 4 Notes” with you",from:"Google Drive <drive-shares-noreply@google.com>",body:"Ms. Lopez shared a file with you. <a data-url='https://docs.google.com/document/d/1AbC/edit'>Open in Docs</a>"},
  q:"Hover over (or tap) the link. The sender is expected and the link goes to docs.google.com. What’s the best conclusion?",o:["It looks legitimate, but if unsure, open Drive yourself instead of using the link","It’s definitely a scam because it has a link","Click it right away without checking"],a:0,
  e:"Not every link is bad. Checking the real address helps you decide. When you’re still unsure, go to the site yourself."},
 {q:"You get an email “from your bank” saying there is a problem. What is the safest way to check?",o:["Click the link in the email","Call the number in the email","Type the bank’s address yourself or use its official app"],a:2,
  e:"Don’t use links or phone numbers in the message. Go to the real site on your own."},
-{mail:{from:"Accounting <invoice@billing-docs.biz>",body:"Please see attached: <a data-url='Invoice_2026.pdf.exe'>Invoice_2026.pdf</a>"},
+{mail:{subj:"Invoice attached",from:"Accounting <invoice@billing-docs.biz>",body:"Please see attached: <a data-url='Invoice_2026.pdf.exe'>Invoice_2026.pdf</a>"},
  q:"Hover over (or tap) the attachment. What’s the problem?",o:["It’s a PDF so it’s safe","The file really ends in .exe, a program that can install malware","Invoices are never sent by email"],a:1,
  e:"Check the true file extension. A “.pdf.exe” is a program pretending to be a document."},
-{mail:{from:"Text Message: +1 (555) 013-8827",body:"USPS: Your package couldn’t be delivered. Pay a $1.99 fee here: <a data-url='http://usps-redelivery.top/pay'>usps.com/redeliver</a>"},
+{mail:{sms:1,from:"Text Message: +1 (555) 013-8827",body:"USPS: Your package couldn’t be delivered. Pay a $1.99 fee here: <a data-url='http://usps-redelivery.top/pay'>usps.com/redeliver</a>"},
  q:"Phishing also happens by text message (called smishing). What do you do?",o:["Pay the small fee, it’s only $1.99","Don’t click. Delete it, and check the real carrier site or app if you’re expecting a package","Reply STOP"],a:1,
  e:"Small fees are a way to steal your card number. Replying, even with STOP, confirms your number is active."},
 {q:"You clicked a link and typed your password into a strange page. What should you do?",o:["Nothing, it’s probably fine","Change your password right away, tell a teacher or adult, and turn on two-factor authentication","Hide it so you don’t get in trouble"],a:1,
  e:"Acting fast limits the damage. Reporting quickly is always the right move, and you won’t be in trouble for being tricked."},
 {q:"Which of these should you NEVER send by email or text?",o:["A question about homework to your teacher","Your password, Social Security number, or credit card number","A link to a school-approved document"],a:1,
- e:"Email isn’t secure. Keep passwords and private numbers out of messages, and never share them with someone who asks."}
+ e:"Email isn’t secure. Keep passwords and private numbers out of messages, and never share them with someone who asks."},
+{site:{title:"PayPal – Log In",lock:1,url:"https://paypa1-secure.com/signin",body:"<div class='lg' style='color:#003087'>PayPal</div><h3>Log in to your account</h3><div class='fi'>Email or mobile number</div><div class='fi'>Password</div><div class='fb2'>Log In</div><p class='sm'><a data-url='https://paypa1-secure.com/forgot'>Having trouble logging in?</a></p>"},
+ q:"This page has a padlock and looks just like PayPal. Is it safe to log in?",o:["Yes, the padlock means the site is safe","No, the address is paypa1-secure.com (a number 1 instead of an l), not paypal.com","Yes, the logo and colors look right"],a:1,
+ e:"A padlock only means the connection is encrypted, and scammers get padlocks too. Logos and colors are easy to copy, so check the domain name."},
+{site:{title:"Sign in – Google Accounts",lock:1,url:"https://google.com.account-verify.net/login",body:"<div class='lg'><span style='color:#4285f4'>G</span><span style='color:#ea4335'>o</span><span style='color:#fbbc05'>o</span><span style='color:#4285f4'>g</span><span style='color:#34a853'>l</span><span style='color:#ea4335'>e</span></div><h3>Sign in</h3><p class='sm'>Use your Google Account</p><div class='fi'>Email or phone</div><div class='fb2' style='background:#1a73e8;border-radius:6px;max-width:120px;margin-left:auto'>Next</div>"},
+ q:"Which part of this address is the real website you are on?",o:["google.com","account-verify.net","login"],a:1,
+ e:"Read the address up to the first single slash. The real domain is the last two parts before it, here account-verify.net. Putting “google.com” at the front is a common trick."},
+{site:{title:"Sign in – Google Accounts",lock:1,url:"https://accounts.google.com/v3/signin",body:"<div class='lg'><span style='color:#4285f4'>G</span><span style='color:#ea4335'>o</span><span style='color:#fbbc05'>o</span><span style='color:#4285f4'>g</span><span style='color:#34a853'>l</span><span style='color:#ea4335'>e</span></div><h3>Sign in</h3><p class='sm'>Use your Google Account</p><div class='fi'>Email or phone</div><div class='fb2' style='background:#1a73e8;border-radius:6px;max-width:120px;margin-left:auto'>Next</div>"},
+ q:"You clicked “Sign in” on google.com and landed here. Is this address OK?",o:["Yes, the domain is google.com and accounts is just a part of it","No, any extra word before google.com means a scam","There is no way to tell"],a:0,
+ e:"Here the domain right before the first slash is google.com, and “accounts” is a normal section of it. Not every unfamiliar address is fake. You just need to know how to read it."},
+{site:{title:"Security Alert",lock:0,url:"http://pc-alert-secure.xyz/warning",body:"<div style='background:#c00;color:#fff;padding:14px;border-radius:6px;text-align:center'><b style='font-size:1.15rem'>⚠ WARNING: VIRUS DETECTED</b><p style='margin:8px 0'>Your computer is infected and your files will be deleted! Call <b>1-800-555-0199</b> immediately.</p></div><div class='fb2' style='background:#c00;margin:12px auto;max-width:200px'>Scan Now</div>"},
+ q:"A scary warning fills your screen. What should you do?",o:["Call the phone number right away","Click “Scan Now”","Close the tab or browser without clicking or calling, and tell an adult"],a:2,
+ e:"Real warnings don’t tell you to call a number. These pop-ups try to scare you into giving scammers access or money. If you can’t close it, force quit the browser."},
+{site:{title:"Free Robux Generator",lock:0,url:"http://free-robux-now.win",body:"<div class='lg' style='color:#e8710a'>FREE ROBUX!</div><p>Enter your username and password to get <b>10,000 Robux</b> instantly!</p><div class='fi'>Username</div><div class='fi'>Password</div><div class='fb2' style='background:#2e9e44'>Generate Robux</div>"},
+ q:"What is wrong with this “free Robux” website?",o:["Nothing, free stuff is great","Real games never ask for your password to give free items, so it is stealing your account","It only works on weekends"],a:1,
+ e:"Nobody gives out free currency for a password. Anything asking for your login outside the official site or app is a trap. Notice the “Not secure” label too."},
+{site:{title:"You Won!",lock:0,url:"http://winner-claim-prize.top/claim",body:"<h3 style='text-align:center'>🎉 Congratulations! 🎉</h3><p style='text-align:center'>You’re today’s 1,000,000th visitor! Claim your free phone before the timer runs out: <b>04:59</b></p><div class='fi'>Full name</div><div class='fi'>Home address</div><div class='fi'>Card number (for $1 shipping)</div><div class='fb2' style='background:#e8710a'>Claim Prize</div>"},
+ q:"You see this page. What is the best response?",o:["Fill it out fast before the timer ends","Enter just your email, since that’s harmless","Close it. Real prizes don’t pop up from nowhere and ask for personal info and card numbers"],a:2,
+ e:"Fake prizes use timers and excitement to rush you. They collect your personal details and card number. Close the page and don’t enter anything."},
+{mail:{subj:"Quick favor",from:"Principal Davis <davis.principal88@gmail.com>",body:"I’m stuck in a meeting and can’t talk. Can you buy five $100 gift cards and send me the codes? Please keep this between us and reply fast. I’ll pay you back."},
+ q:"This email claims to be from your principal. What should you do?",o:["Buy the cards and send the codes, since it’s your principal","Notice the personal Gmail address and secrecy, then check in person or with a number you already know","Reply asking for more details"],a:1,
+ e:"Scammers pretend to be someone in charge. Warning signs are a personal email address, urgency, secrecy, and gift cards. Verify in person or by a number you already trust."},
+{mail:{subj:"Robotics practice times",from:"Coach Miller <coach.robotics.team@outlook.com>",body:"Hi Jordan! Here are the new practice times for the Lincoln High robotics team: <a data-url='http://bit.ly/3xRoBoT'>View schedule</a>"},
+ q:"The email knows your name and your team. Hover over the link. What’s suspicious?",o:["Nothing, they know me so it must be real","It comes from a personal address, and the link is shortened so you can’t see where it goes","The email is too short"],a:1,
+ e:"Scammers research you on social media to seem real (spear phishing). Shortened links hide the destination. Check with your coach in person before clicking."},
+{q:"Your phone shows a QR code on a flyer that says “Scan to enter your school password for free lunch credits.” What should you do?",o:["Scan it. QR codes are always safe","Scan it and enter your password","Skip it. A QR code can lead to a fake site, so check the address your phone shows and never enter a password from a flyer"],a:2,
+ e:"A QR code is just a link in picture form (called quishing). Look at the address before opening it, and never enter a password on a page you reached from a flyer or message."},
+{q:"Which habit protects you the most from phishing?",o:["Stop, hover, and verify before clicking or sharing anything","Only checking email at night","Installing a fun screensaver"],a:0,
+ e:"Slow down, check the sender and the real link address, and go to the site yourself or ask someone you trust when in doubt. That habit stops most phishing attempts."}
 ];
-var PASS=8,st={name:"",i:0,score:0};
+var PASS=16,st={name:"",i:0,score:0};
 var app=document.getElementById("app");
 function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
@@ -72,10 +116,21 @@ function start(){
  n.oninput=function(){g.disabled=!n.value.trim()};
  g.onclick=function(){st={name:n.value.trim(),i:0,score:0};show()};
 }
+function mailHtml(m){
+ var top="<div class='mtop'><span><i></i><i></i><i></i></span>";
+ if(m.sms){var num=m.from.replace('Text Message: ','');return "<div class='mail smsw'>"+top+"Messages · "+esc(num)+"</div><div class='sbub'>"+m.body+"</div><div class='status' id='st'></div></div>"}
+ var r=/^(.*?)\s*<(.+)>$/.exec(m.from),name=r?r[1]:m.from,addr=r?r[2]:'';
+ var col='hsl('+(name.charCodeAt(0)*37%360)+',55%,42%)';
+ return "<div class='mail'>"+top+"Inbox</div><div class='msub'>"+m.subj+"</div><div class='mfrom'><div class='av' style='background:"+col+"'>"+esc(name.charAt(0))+"</div><div class='who'><b>"+esc(name)+"</b> <span class='ad'>&lt;"+esc(addr)+"&gt;</span><div class='to'>to me</div></div><div class='dt'>9:14 AM</div></div><div class='mbody'><p>Hello,</p><p>"+m.body+"</p><p>Thank you,<br>"+esc(name)+"</p></div><div class='status' id='st'></div></div>";
+}
+function siteHtml(s){
+ return "<div class='mail site'><div class='mtop'><span><i></i><i></i><i></i></span>"+esc(s.title)+"</div><div class='addr'><span class='"+(s.lock?"lk":"nl")+"'>"+(s.lock?"🔒":"⚠ Not secure")+"</span><span class='url'>"+esc(s.url)+"</span></div><div class='pg'>"+s.body+"</div><div class='status' id='st'></div></div>";
+}
 function show(){
  var q=Q[st.i],opts=shuffle(q.o.map(function(t,k){return{t:t,c:k===q.a}}));
  var h="<div class='bar'><i style='width:"+(st.i/Q.length*100)+"%'></i></div><p class='muted'>Question "+(st.i+1)+" of "+Q.length+"</p>";
- if(q.mail){h+="<div class='mail'><div class='hd'>From: "+esc(q.mail.from)+"</div><div>"+q.mail.body+"</div><div class='status' id='st'></div></div><p class='muted'>Tip: hover over a link to see where it really goes. On a phone, tap it.</p>"}
+ if(q.site){h+=siteHtml(q.site)+"<p class='muted'>Tip: check the address bar carefully. Hover over (or tap) links to see where they go.</p>"}
+ if(q.mail){h+=mailHtml(q.mail)+"<p class='muted'>Tip: hover over a link to see where it really goes. On a phone, tap it.</p>"}
  h+="<h2>"+q.q+"</h2><div id='opts'>";
  opts.forEach(function(o,k){h+="<button class='opt' data-k='"+k+"'>"+esc(o.t)+"</button>"});
  h+="</div><div id='fb'></div>";
