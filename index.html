@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Phishing Awareness Quiz</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--text:#1b2433;--muted:#5b6578;--accent:#2457d6;--ok:#17803d;--okbg:#e4f6ea;--bad:#b42318;--badbg:#fde8e6;--line:#d9deea;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10141d;--card:#1a2030;--text:#e8ecf5;--muted:#9aa5bd;--accent:#6b93ff;--ok:#5fd68a;--okbg:#14301f;--bad:#ff8a80;--badbg:#3a1a18;--line:#2c344a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:680px;margin:0 auto;padding:20px 16px 48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+h1{font-size:1.6rem;margin:0 0 8px}h2{font-size:1.25rem;margin:0 0 12px}
+p{margin:0 0 12px}.muted{color:var(--muted);font-size:.95rem}
+button,input{font:inherit}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:12px 20px;cursor:pointer;font-weight:600}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);margin:8px 0 16px}
+.bar{height:8px;background:var(--line);border-radius:99px;margin-bottom:16px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);color:var(--text);border:2px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.right{border-color:var(--ok);background:var(--okbg)}.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.fb{margin-top:14px;padding:12px 14px;border-radius:10px}.fb.good{background:var(--okbg)}.fb.no{background:var(--badbg)}
+.mail{position:relative;border:1px solid var(--line);border-radius:10px;padding:14px 14px 40px;margin:0 0 14px;background:var(--bg);font-size:.95rem}
+.mail .hd{color:var(--muted);font-size:.85rem;margin-bottom:8px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.mail a{color:var(--accent);text-decoration:underline;cursor:pointer}
+.status{position:absolute;left:0;bottom:0;max-width:100%;background:#e9ecf3;color:#222;font:12px/1.4 monospace;padding:4px 8px;border-top-right-radius:8px;border-top:1px solid #bbb;border-right:1px solid #bbb;word-break:break-all;visibility:hidden}
+.cert{text-align:center;border:3px double var(--accent)}
+.big{font-size:2.4rem;font-weight:800;color:var(--accent);margin:6px 0}
+.tips{text-align:left;font-size:.92rem;color:var(--muted);margin:14px 0 0;padding-left:20px}
+</style>
+</head>
+<body>
+<main><div id="app" class="card"></div></main>
+<script>
+var Q=[
+{mail:{from:"Netflix Support <billing@netflix-help.co>",body:"Your payment failed. <a data-url='http://netflix-billing.account-verify.co/login'>www.netflix.com/update-payment</a> to keep your account."},
+ q:"Hover over (or tap) the link. Is it safe to click?",o:["Yes, the link text says netflix.com","No, the real address goes somewhere else"],a:1,
+ e:"The text of a link can say anything. The real destination shows when you hover (or press and hold on a phone). This one goes to account-verify.co, not Netflix."},
+{mail:{from:"IT Help Desk <helpdesk@school-support-team.net>",body:"We’re upgrading our system. Reply to this email with your username and password so we can keep your account active."},
+ q:"What should you do?",o:["Reply with your login so you don’t lose access","Never send a password by email. Delete it and report it to your teacher or IT"],a:1,
+ e:"Real IT staff will never ask for your password, and email isn’t private. Anything you send could be read by the wrong person."},
+{q:"Which of these is the biggest red flag in a message?",o:["It greets you by name","It says “Act NOW or your account will be deleted in 24 hours!”","It was sent during the day"],a:1,
+ e:"Scammers create urgency and fear so you act before you think. Slow down whenever a message pressures you."},
+{mail:{from:"Amazon Security <alert@arnazon-security.com>",body:"Unusual sign-in detected. Please confirm your identity."},
+ q:"Look closely at the sender address. What’s wrong?",o:["Nothing, it looks official","The domain is “arnazon”, with an r and n instead of an m","Emails from companies are never real"],a:1,
+ e:"Look-alike domains swap or add letters. Always read the part after the @ carefully."},
+{mail:{from:"Google Drive <drive-shares-noreply@google.com>",body:"Ms. Lopez shared a file with you. <a data-url='https://docs.google.com/document/d/1AbC/edit'>Open in Docs</a>"},
+ q:"Hover over (or tap) the link. The sender is expected and the link goes to docs.google.com. What’s the best conclusion?",o:["It looks legitimate, but if unsure, open Drive yourself instead of using the link","It’s definitely a scam because it has a link","Click it right away without checking"],a:0,
+ e:"Not every link is bad. Checking the real address helps you decide. When you’re still unsure, go to the site yourself."},
+{q:"You get an email “from your bank” saying there is a problem. What is the safest way to check?",o:["Click the link in the email","Call the number in the email","Type the bank’s address yourself or use its official app"],a:2,
+ e:"Don’t use links or phone numbers in the message. Go to the real site on your own."},
+{mail:{from:"Accounting <invoice@billing-docs.biz>",body:"Please see attached: <a data-url='Invoice_2026.pdf.exe'>Invoice_2026.pdf</a>"},
+ q:"Hover over (or tap) the attachment. What’s the problem?",o:["It’s a PDF so it’s safe","The file really ends in .exe, a program that can install malware","Invoices are never sent by email"],a:1,
+ e:"Check the true file extension. A “.pdf.exe” is a program pretending to be a document."},
+{mail:{from:"Text Message: +1 (555) 013-8827",body:"USPS: Your package couldn’t be delivered. Pay a $1.99 fee here: <a data-url='http://usps-redelivery.top/pay'>usps.com/redeliver</a>"},
+ q:"Phishing also happens by text message (called smishing). What do you do?",o:["Pay the small fee, it’s only $1.99","Don’t click. Delete it, and check the real carrier site or app if you’re expecting a package","Reply STOP"],a:1,
+ e:"Small fees are a way to steal your card number. Replying, even with STOP, confirms your number is active."},
+{q:"You clicked a link and typed your password into a strange page. What should you do?",o:["Nothing, it’s probably fine","Change your password right away, tell a teacher or adult, and turn on two-factor authentication","Hide it so you don’t get in trouble"],a:1,
+ e:"Acting fast limits the damage. Reporting quickly is always the right move, and you won’t be in trouble for being tricked."},
+{q:"Which of these should you NEVER send by email or text?",o:["A question about homework to your teacher","Your password, Social Security number, or credit card number","A link to a school-approved document"],a:1,
+ e:"Email isn’t secure. Keep passwords and private numbers out of messages, and never share them with someone who asks."}
+];
+var PASS=8,st={name:"",i:0,score:0};
+var app=document.getElementById("app");
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function start(){
+ app.innerHTML="<h1>🎣 Don’t Get Hooked: Phishing Quiz</h1><p>Phishing is when someone pretends to be a trusted person or company to steal your information. Answer "+Q.length+" questions. You need "+PASS+" correct to finish.</p><label for='n'><b>Your name</b></label><input id='n' type='text' placeholder='First and last name' autocomplete='off'><button class='btn' id='go' disabled>Start quiz</button>";
+ var n=document.getElementById("n"),g=document.getElementById("go");
+ n.oninput=function(){g.disabled=!n.value.trim()};
+ g.onclick=function(){st={name:n.value.trim(),i:0,score:0};show()};
+}
+function show(){
+ var q=Q[st.i],opts=shuffle(q.o.map(function(t,k){return{t:t,c:k===q.a}}));
+ var h="<div class='bar'><i style='width:"+(st.i/Q.length*100)+"%'></i></div><p class='muted'>Question "+(st.i+1)+" of "+Q.length+"</p>";
+ if(q.mail){h+="<div class='mail'><div class='hd'>From: "+esc(q.mail.from)+"</div><div>"+q.mail.body+"</div><div class='status' id='st'></div></div><p class='muted'>Tip: hover over a link to see where it really goes. On a phone, tap it.</p>"}
+ h+="<h2>"+q.q+"</h2><div id='opts'>";
+ opts.forEach(function(o,k){h+="<button class='opt' data-k='"+k+"'>"+esc(o.t)+"</button>"});
+ h+="</div><div id='fb'></div>";
+ app.innerHTML=h;
+ var s=document.getElementById("st");
+ app.querySelectorAll(".mail a").forEach(function(a){
+  var u=a.getAttribute("data-url");
+  function on(){s.textContent=u;s.style.visibility="visible"}
+  function off(){s.style.visibility="hidden"}
+  a.onmouseenter=on;a.onmouseleave=off;a.onfocus=on;a.onblur=off;a.tabIndex=0;
+  a.onclick=function(e){e.preventDefault();on()};
+ });
+ app.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){
+  var o=opts[+b.dataset.k];if(o.c)st.score++;
+  app.querySelectorAll(".opt").forEach(function(x){x.disabled=true;if(opts[+x.dataset.k].c)x.classList.add("right")});
+  if(!o.c)b.classList.add("wrong");
+  var last=st.i===Q.length-1;
+  document.getElementById("fb").innerHTML="<div class='fb "+(o.c?"good":"no")+"'><b>"+(o.c?"Correct!":"Not quite.")+"</b> "+q.e+"</div><p><button class='btn' id='nx' style='margin-top:14px'>"+(last?"See results":"Next")+"</button></p>";
+  document.getElementById("nx").onclick=function(){st.i++;last?end():show()};
+ }});
+}
+function end(){
+ var ok=st.score>=PASS,d=new Date().toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"});
+ if(ok){app.className="card cert";
+  app.innerHTML="<p class='muted'>Phishing Awareness Quiz</p><h1>🎉 Completed!</h1><p>This certifies that</p><h2 style='font-size:1.8rem'>"+esc(st.name)+"</h2><p>finished the quiz with a score of</p><div class='big'>"+st.score+" / "+Q.length+"</div><p>"+d+"</p><p><b>📸 Take a screenshot of this page to show you finished.</b></p><ul class='tips'><li>Hover over links before you click</li><li>Never send passwords or private info by email</li><li>Be suspicious of urgency and look-alike addresses</li><li>When in doubt, go to the site yourself or ask an adult</li></ul><p><button class='btn' id='r' style='margin-top:16px'>Retake quiz</button></p>";
+ }else{app.className="card";
+  app.innerHTML="<h1>Almost there</h1><div class='big'>"+st.score+" / "+Q.length+"</div><p>You need "+PASS+" correct to finish. Review the explanations and try again.</p><button class='btn' id='r'>Try again</button>";
+ }
+ document.getElementById("r").onclick=function(){app.className="card";st.i=0;st.score=0;show()};
+}
+start();
+</script>
+</body>
+</html>
